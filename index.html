@@ -362,7 +362,7 @@ nav li:hover>.drop,nav li:focus-within>.drop{transform:translate(-50%,0)}
 <script>
 {
 document.body.classList.remove('nojs');
-const videoCats=['Music','Product Videos','Talking Head','Social Media Pieces','Real Estate','Weddings'];
+const videoCats=['Music','Product Videos','Talking Head','Organic Social','Real Estate','Weddings'];
 const slug=s=>s.toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
 const esc=s=>s.replace(/&/g,'&amp;');
 document.getElementById('dropVideo').innerHTML=videoCats.map(c=>`<li><a href="#video-${slug(c)}">${esc(c)}</a></li>`).join('');
@@ -392,7 +392,7 @@ const work={
     ['Studio/Field Interviews','','yt:hAw-s1Gkkn8',16/9],
     ['Studio/Field Interviews','','yt:5I4rcuJ9JRw',16/9]
   ],
-  'video-social-media-pieces':[
+  'video-organic-social':[
     ['Fitness/Lifestyle','Bay Swim','social-fitness-bay-swim',9/16],
     ['Fitness/Lifestyle','Start Earlier','social-fitness-start-earlier',9/16],
     ['Fitness/Lifestyle','Endurance One Take','social-fitness-endurance-one-take',9/16],
@@ -536,7 +536,7 @@ const watch=()=>fades.forEach(f=>{if(f.offsetParent===null||f.classList.contains
 /* simple page routing on the hash: home, video, photo, contact */
 const views={home:'v-home',photo:'v-photo',about:'v-about',contact:'v-contact',cat:'v-cat'};
 const route=()=>{
-  let h=location.hash.slice(1)||'home';if(h==='video')h='video-music';
+  let h=location.hash.slice(1)||'home';if(h==='video')h='video-music';if(h==='video-social-media-pieces')h='video-organic-social';
   const T=' | Justin Perez, San Diego & Southern California Videographer';
   document.title=h in catName?catName[h]+' Videography'+T:({photo:'Photography',about:'About',contact:'Contact'})[h]?({photo:'Photography',about:'About',contact:'Contact'})[h]+T:'Justin Perez | San Diego & SoCal Videographer, Photographer & Editor';
   const isCat=h in catName,kind=h.split('-')[0];
